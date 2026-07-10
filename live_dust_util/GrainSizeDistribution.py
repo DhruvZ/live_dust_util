@@ -18,7 +18,7 @@ class GrainSizeDistribution(object):
     
     #class variables
     species_rho = {"Aliphatic C":2.2, "PAH": 2.2, "Silicate":3.3}
-    species_rho_ext = {"Aliphatic C":2.2,"PAH":2.2,"Silicate":3.3,"Carbonaceous":3.3}
+    species_rho_ext = {"Aliphatic C":2.2,"PAH":2.2,"Silicate":3.3,"Carbonaceous":2.2}
     species_keys = species_rho.keys()
     species_keys_ext = species_rho_ext.keys()
 
@@ -76,7 +76,7 @@ class GrainSizeDistribution(object):
 
     def get_grain_size_distribution(self, spe, qtype = "mass"):
         '''
-        return the grain number count or massa as a function of grain sizes.
+        return the grain number count or mass as a function of grain sizes.
 
         Parameters:
         spe: <str> species "Aliphatic C", "PAH" or "Silicate"
@@ -140,8 +140,8 @@ class GrainSizeDistribution(object):
 
         m_small = np.sum(self.DMSF['PAH'][filt_small])
 
-
-        for counter,key in enumerate(GrainSizeDistribution.species_keys_ext):
+        # changed to species_keys to prevent double-counting of carbon
+        for counter,key in enumerate(GrainSizeDistribution.species_keys):
             if counter == 0:
                 m_large =  np.sum(self.DMSF[key][filt_large])
             else:
