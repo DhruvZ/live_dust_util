@@ -100,25 +100,36 @@ class GrainSizeDistribution(object):
 
 
 
-    def compute_small_to_large_ratio(self,size=6e-2,large_is_all_grains = False):
+    def compute_small_to_large_ratio(self,size=6e-2,large_is_all_grains = False,large_is_all_species = False):
         '''
         Compute small-to-large-grain mass ratio for different grain species
         return: <dict> small-to-large mass ratio
         
         #if large_is_all_grains is set to True, then we compute the large as the mass of all grains
-
+        
+        if large_is_all_species is set to True, large includes all species (allows easy addition operation for total stl down the line)
         '''
+
+        if large_is_all_grains == False:
+            filt_large = np.where(self.a > size)
+        else:
+            filt_large = np.where(self.a > 0)
+        
+        if large_is_all_species:
+            for counter,key in enumerate(GrainSizeDistribution.species_keys):
+                if counter == 0:
+                    m_large =  np.sum(self.DMSF[key][filt_large])
+                else:
+                    m_large += np.sum(self.DMSF[key][filt_large])
+
         i = 0
         stl = np.zeros(len(GrainSizeDistribution.species_keys_ext))
         for key in GrainSizeDistribution.species_keys_ext:
             filt_small = np.where(self.a <= size) # Aoyama+2020
-
-            if large_is_all_grains == False:
-                filt_large = np.where(self.a > size)
-            else:
-                filt_large = np.where(self.a > 0)
+            
             m_small = np.sum(self.DMSF[key][filt_small])
-            m_large =  np.sum(self.DMSF[key][filt_large])
+            if not large_is_all_species:
+                m_large =  np.sum(self.DMSF[key][filt_large])
             stl[i] = m_small/m_large
             i += 1
             
