@@ -147,8 +147,8 @@ class GrainSizeDistribution(object):
 
 
         filt_small = np.where(self.a <= size) # Aoyama+2020
-        #filt_large = np.where(self.a > 0)
-        filt_large = np.where(self.a>size)
+        filt_large = np.where(self.a > 0)
+        #filt_large = np.where(self.a>size)
         
         '''
         m_small = np.sum(self.DMSF['Carbonaceous'][filt_small])
@@ -169,7 +169,7 @@ class GrainSizeDistribution(object):
             m_small = np.sum(self.DMSF['PAH'][filt_small])+np.sum(self.DMSF['Aliphatic C'][filt_small])
 
             
-        for counter,key in enumerate(GrainSizeDistribution.species_keys_ext):
+        for counter,key in enumerate(GrainSizeDistribution.species_keys):
             if counter == 0:
                 m_large = np.trapz(self.DMSF[key][filt_large]/self.a[filt_large],self.a[filt_large])
             else:
